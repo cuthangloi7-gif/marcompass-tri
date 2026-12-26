@@ -6220,3 +6220,49 @@ h1, h2, h3 { color: var(--ry-navy); }
   border-color: rgba(212, 175, 55, 0.4);
   color: var(--ry-ivory);
 }
+
+/* ============================================================
+   NB9 — Nav khong cho nut Dang xuat bi day ra ngoai
+   ============================================================ */
+
+.mc-navbar-inner {
+  gap: 0.9rem;
+}
+
+.mc-nav-menu {
+  gap: 0.75rem;
+}
+
+.mc-nav-links {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mc-nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.mc-nav-link {
+  padding: 0.44rem 0.72rem;
+  font-size: 0.88rem;
+}
+
+.mc-user-name {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 991.98px) {
+  .mc-nav-links {
+    overflow-x: visible;
+  }
+
+  .mc-nav-link {
+    padding: 0.48rem 0.9rem;
+    font-size: 0.92rem;
+  }
+}
