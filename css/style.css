@@ -4,7 +4,7 @@
    theme của Bootstrap 6 để đồng bộ với thương hiệu MarCompass.
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap");
 
 :root {
   --mc-primary: #4f46e5;
@@ -5124,3 +5124,470 @@ h1, h2, h3,
 .mc-auth-main .form-control { background: #fffdf0; }
 
 .mc-section-alt { background: #f1e4b4; }
+
+
+/* ==========================================================================
+   NB5 – "MarCompass Royale": giao dien hoang gia Marketing.
+   Xanh dem + vang gold, serif Playfair, vien trang ma vang, hieu ung lop:
+   khung vang -> bui vang -> glow -> shimmer -> parallax orb.
+   ========================================================================== */
+
+:root {
+  --ry-navy: #0b1128;
+  --ry-navy-2: #141d40;
+  --ry-navy-3: #1d2a5c;
+  --ry-gold: #d4af37;
+  --ry-gold-hi: #f6dd91;
+  --ry-gold-lo: #9a7b23;
+  --ry-ivory: #f5efdf;
+  --ry-ivory-2: #efe6cf;
+  --ry-burgundy: #5f1e33;
+  --ry-ink: #10142a;
+  --ry-gold-grad: linear-gradient(120deg, #9a7b23 0%, #d4af37 28%, #f6dd91 50%, #d4af37 72%, #9a7b23 100%);
+  --ry-font-serif: "Playfair Display", "Be Vietnam Pro", Georgia, serif;
+  --ry-font-quote: "Cormorant Garamond", "Be Vietnam Pro", Georgia, serif;
+  /* Ghi de bang mau bo kem cua NB4 */
+  --mc-bg: var(--ry-ivory);
+  --mc-surface: #fbf7ec;
+  --mc-surface-soft: var(--ry-ivory-2);
+  --nb-paper: var(--ry-navy);
+  --nb-card: #fbf7ec;
+  --nb-ink: var(--ry-ink);
+  --mc-guide-bg: linear-gradient(160deg, #fbf7ec 0%, #f3ead4 100%);
+  --mc-map-bg: radial-gradient(circle at 18% 12%, #fbf7ec 0%, #f5efdf 46%, #efe4f0 100%);
+}
+
+/* ---------- 1) Vien trang ma vang (lop khung hinh) ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 6px;
+  border: 2px solid rgba(212, 175, 55, 0.85);
+  outline: 1px solid rgba(212, 175, 55, 0.35);
+  outline-offset: 3px;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2147483000;
+  background:
+    linear-gradient(135deg, rgba(246, 221, 145, 0.16), transparent 18%, transparent 82%, rgba(246, 221, 145, 0.16)) border-box;
+  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: ry-frame-glow 6s ease-in-out infinite;
+}
+
+/* Coc trang tri 4 goc via box-shadow gold diem */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 6px;
+  pointer-events: none;
+  z-index: 2147483001;
+  border-radius: 4px;
+  box-shadow:
+    inset 12px 12px 0 -10px rgba(212, 175, 55, 0.55),
+    inset -12px 12px 0 -10px rgba(212, 175, 55, 0.55),
+    inset 12px -12px 0 -10px rgba(212, 175, 55, 0.55),
+    inset -12px -12px 0 -10px rgba(212, 175, 55, 0.55);
+}
+
+@keyframes ry-frame-glow {
+  0%, 100% { border-color: rgba(212, 175, 55, 0.85); }
+  50% { border-color: rgba(246, 221, 145, 1); }
+}
+
+/* ---------- 2) Typo hoang gia ---------- */
+h1, h2, h3,
+.mc-hero h1,
+.mc-section-title,
+.mc-cta-band h2,
+.mc-auth-side h1,
+.mc-auth-main h2 {
+  font-family: var(--ry-font-serif);
+  font-weight: 800;
+  letter-spacing: 0.005em;
+}
+
+.mc-feature-card h3,
+.mc-timeline-item h3 { font-family: var(--ry-font-serif); font-weight: 700; }
+
+.mc-section-title { color: var(--ry-navy); }
+h1, h2, h3 { color: var(--ry-navy); }
+
+/* Chan trang tri duoi tieu de section */
+.mc-section-head.is-center .mc-section-title::after {
+  content: "❦";
+  display: block;
+  font-size: 1.15rem;
+  margin-top: 0.55rem;
+  background: var(--ry-gold-grad);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: ry-text-shimmer 5s linear infinite;
+}
+
+/* ---------- 3) Header + marquee: xanh dem va vang ---------- */
+.mc-navbar {
+  background: linear-gradient(180deg, var(--ry-navy) 0%, var(--ry-navy-2) 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 10px 30px -18px rgba(11, 17, 40, 0.8);
+}
+
+.mc-brand-text { color: var(--ry-ivory) !important; }
+.mc-brand-text b {
+  background: var(--ry-gold-grad);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: ry-text-shimmer 6s linear infinite;
+}
+
+.mc-brand-mark {
+  background: var(--ry-gold-grad);
+  border: 1px solid rgba(246, 221, 145, 0.8);
+  border-radius: 10px;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+  color: var(--ry-navy);
+}
+
+.mc-nav-link {
+  color: var(--ry-ivory);
+  border-color: transparent;
+}
+
+.mc-nav-link:hover {
+  border-color: rgba(212, 175, 55, 0.7);
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--ry-gold-hi);
+}
+
+.mc-nav-link.is-active {
+  background: var(--ry-gold-grad);
+  background-size: 220% auto;
+  color: var(--ry-navy);
+  border-color: rgba(246, 221, 145, 0.9);
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.5);
+  animation: ry-text-shimmer 6s linear infinite;
+}
+
+.mc-marquee {
+  background: linear-gradient(90deg, var(--ry-navy) 0%, var(--ry-navy-3) 50%, var(--ry-navy) 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.5);
+}
+
+.mc-marquee-track span { color: var(--ry-gold-hi); }
+.mc-marquee-track span:nth-child(even) { color: var(--ry-gold); }
+
+/* ---------- 4) Hero: dem hoang gia + glow lop ---------- */
+.mc-hero {
+  background:
+    radial-gradient(90% 70% at 15% 10%, rgba(212, 175, 55, 0.14), transparent 55%),
+    radial-gradient(80% 60% at 85% 85%, rgba(95, 30, 51, 0.35), transparent 60%),
+    linear-gradient(rgba(212, 175, 55, 0.07) 1px, transparent 1px) 0 0 / 100% 46px,
+    linear-gradient(90deg, rgba(212, 175, 55, 0.07) 1px, transparent 1px) 0 0 / 46px 100%,
+    linear-gradient(165deg, var(--ry-navy) 0%, var(--ry-navy-2) 60%, #1a1435 100%);
+  border-bottom: 2px solid rgba(212, 175, 55, 0.65);
+}
+
+.mc-hero::before,
+.mc-hero::after {
+  background: radial-gradient(circle, rgba(246, 221, 145, 0.9) 0 4px, transparent 5px),
+    radial-gradient(circle, rgba(212, 175, 55, 0.7) 0 2px, transparent 3px) !important;
+  background-size: 120px 120px, 70px 70px !important;
+  opacity: 0.22;
+}
+
+.mc-hero h1 { color: var(--ry-ivory); }
+
+.mc-hero-eyebrow {
+  font-family: var(--nb-font-mono);
+  color: var(--ry-gold-hi);
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+}
+
+.mc-hero-highlight {
+  background: var(--ry-gold-grad);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 0.04em;
+  animation: ry-text-shimmer 4.5s linear infinite;
+}
+
+.mc-hero-highlight::after { display: none; }
+
+.mc-hero-lead { color: rgba(245, 239, 223, 0.88); }
+
+.mc-hero-points li {
+  color: var(--ry-gold-hi);
+  background: rgba(212, 175, 55, 0.07);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: none;
+}
+
+.mc-compass-ring { border-color: rgba(212, 175, 55, 0.75); }
+.mc-compass-ring-inner { border-color: rgba(246, 221, 145, 0.45); }
+
+.mc-compass-core > div {
+  background: linear-gradient(160deg, #16204a, #0b1128);
+  border: 1px solid rgba(212, 175, 55, 0.8);
+  box-shadow: 0 0 26px rgba(212, 175, 55, 0.35);
+  color: var(--ry-gold-hi);
+}
+
+.mc-orbit-chip {
+  background: rgba(11, 17, 40, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  color: var(--ry-gold-hi);
+}
+
+.mc-sparkles i {
+  background: var(--ry-gold-hi);
+  filter: drop-shadow(0 0 6px rgba(246, 221, 145, 0.9));
+}
+
+.mc-sparkles i:nth-child(1),
+.mc-sparkles i:nth-child(5) { background: #ffffff; }
+.mc-sparkles i:nth-child(3),
+.mc-sparkles i:nth-child(8) { background: var(--ry-gold); }
+
+/* ---------- 5) Buttons: vang + navy ---------- */
+.mc-btn {
+  border: 1px solid rgba(212, 175, 55, 0.75);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px -10px rgba(11, 17, 40, 0.55);
+  font-family: var(--ry-font-serif);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.mc-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -10px rgba(212, 175, 55, 0.55); }
+.mc-btn:active { transform: translateY(0); }
+
+.mc-btn-primary {
+  background: var(--ry-gold-grad);
+  background-size: 220% auto;
+  color: var(--ry-navy);
+  border-color: rgba(246, 221, 145, 0.9);
+}
+
+.mc-btn-primary:hover {
+  background: var(--ry-gold-grad);
+  background-size: 220% auto;
+  color: var(--ry-navy);
+  animation: ry-text-shimmer 3s linear infinite;
+}
+
+.mc-btn-light {
+  background: transparent;
+  color: var(--ry-gold-hi);
+  border-color: var(--ry-gold);
+}
+
+.mc-btn-light:hover { background: rgba(212, 175, 55, 0.12); color: #fff6da; }
+
+.mc-btn-ghost {
+  background: transparent;
+  color: var(--ry-ivory);
+  border-color: rgba(245, 239, 223, 0.55);
+}
+
+.mc-btn-ghost:hover { border-color: var(--ry-gold-hi); color: var(--ry-gold-hi); }
+
+.mc-btn-danger { background: var(--ry-burgundy); color: var(--ry-ivory); border-color: rgba(212, 175, 55, 0.6); }
+
+/* ---------- 6) Than trang: card vien gradient vang ---------- */
+.mc-section-head .mc-eyebrow {
+  color: var(--ry-gold-lo);
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: none;
+  text-transform: uppercase;
+}
+
+.mc-feature-card,
+.mc-card,
+.mc-campaign-card,
+.mc-stat,
+.mc-timeline-item {
+  background:
+    linear-gradient(#fbf7ec, #fbf7ec) padding-box,
+    var(--ry-gold-grad) border-box;
+  background-size: auto, 260% auto;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -18px rgba(11, 17, 40, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-size 0.5s ease;
+}
+
+.mc-feature-card:hover,
+.mc-campaign-card:hover,
+.mc-card:hover,
+.mc-stat:hover {
+  transform: translateY(-6px);
+  background-size: auto, 100% auto;
+  box-shadow:
+    0 22px 44px -18px rgba(11, 17, 40, 0.45),
+    0 0 24px rgba(212, 175, 55, 0.35);
+}
+
+.mc-feature-icon {
+  background: linear-gradient(160deg, #16204a, var(--ry-navy));
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  border-radius: 12px;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.3);
+}
+
+.mc-feature-tag { color: var(--ry-gold-lo); border-bottom-color: rgba(212, 175, 55, 0.7); }
+
+.mc-stat-value { color: var(--ry-navy); }
+
+.mc-timeline-num {
+  background: var(--ry-gold-grad);
+  background-size: 220% auto;
+  color: var(--ry-navy);
+  border: 1px solid rgba(246, 221, 145, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.4);
+  animation: ry-text-shimmer 6s linear infinite;
+}
+
+.mc-section-alt { background: var(--ry-ivory-2); }
+
+/* ---------- 7) Dai CTA: burgundy + navy + vang ---------- */
+.mc-cta-band {
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(212, 175, 55, 0.22), transparent 45%),
+    linear-gradient(120deg, var(--ry-navy) 0%, var(--ry-burgundy) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.8);
+  border-radius: 22px;
+  box-shadow: 0 26px 60px -26px rgba(11, 17, 40, 0.8), inset 0 0 40px rgba(212, 175, 55, 0.12);
+}
+
+.mc-cta-band h2 { color: var(--ry-gold-hi); }
+.mc-cta-band p { color: rgba(245, 239, 223, 0.85); }
+
+.mc-cta-band::after {
+  content: "✦ ─────── ❦ ─────── ✦";
+  letter-spacing: 0.35em;
+  color: rgba(246, 221, 145, 0.8);
+}
+
+/* ---------- 8) Trang dang nhap: dem + vang ---------- */
+.mc-auth-side {
+  background:
+    radial-gradient(100% 60% at 20% 0%, rgba(212, 175, 55, 0.18), transparent 55%),
+    linear-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px) 0 0 / 100% 42px,
+    linear-gradient(90deg, rgba(212, 175, 55, 0.08) 1px, transparent 1px) 0 0 / 42px 100%,
+    linear-gradient(170deg, var(--ry-navy) 0%, var(--ry-navy-3) 100%);
+}
+
+.mc-auth-side h1 { color: var(--ry-gold-hi); }
+.mc-auth-side p, .mc-auth-benefits li { color: rgba(245, 239, 223, 0.85); }
+
+.mc-auth-card {
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  border-radius: 22px;
+  box-shadow: 0 30px 70px -30px rgba(11, 17, 40, 0.55), 0 0 30px rgba(212, 175, 55, 0.15);
+}
+
+.mc-auth-main .form-control {
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 12px;
+  box-shadow: none;
+  background: #fffdf4;
+}
+
+.mc-auth-main .form-control:focus {
+  border-color: var(--ry-gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+}
+
+.mc-demo-btn {
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.mc-demo-btn:hover {
+  transform: translateX(4px);
+  box-shadow: 0 8px 22px -12px rgba(212, 175, 55, 0.6);
+}
+
+.mc-demo-btn .mc-avatar {
+  background: linear-gradient(160deg, #16204a, var(--ry-navy));
+  color: var(--ry-gold-hi);
+  border: 1px solid rgba(212, 175, 55, 0.75);
+  border-radius: 12px;
+}
+
+.mc-demo-title { color: var(--ry-gold-lo); }
+
+/* ---------- 9) Shimmer text dung chung ---------- */
+@keyframes ry-text-shimmer {
+  to { background-position: 220% center; }
+}
+
+/* ---------- 10) Scrollbar + selection + footer ---------- */
+::-webkit-scrollbar-track { background: var(--ry-navy); }
+::-webkit-scrollbar-thumb {
+  background: var(--ry-gold-grad);
+  border-radius: 999px;
+  border: 2px solid var(--ry-navy);
+}
+
+::selection { background: var(--ry-gold); color: var(--ry-navy); }
+
+.mc-footer {
+  background: linear-gradient(180deg, var(--ry-navy-2), var(--ry-navy));
+  border-top: 1px solid rgba(212, 175, 55, 0.55);
+  color: rgba(245, 239, 223, 0.75);
+}
+
+/* ---------- 11) Dark mode: ngam dem hon ---------- */
+[data-bs-theme="dark"] body,
+[data-mc-theme="dark"] body { background: #070b1c; }
+
+[data-bs-theme="dark"] h1,
+[data-bs-theme="dark"] h2,
+[data-bs-theme="dark"] h3,
+[data-bs-theme="dark"] .mc-section-title,
+[data-bs-theme="dark"] .mc-stat-value { color: var(--ry-gold-hi); }
+
+[data-bs-theme="dark"] .mc-feature-card,
+[data-bs-theme="dark"] .mc-card,
+[data-bs-theme="dark"] .mc-campaign-card,
+[data-bs-theme="dark"] .mc-stat,
+[data-bs-theme="dark"] .mc-timeline-item {
+  background:
+    linear-gradient(#0f1631, #0f1631) padding-box,
+    var(--ry-gold-grad) border-box;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+}
+
+[data-bs-theme="dark"] .mc-auth-card { border-color: rgba(212, 175, 55, 0.6); }
+[data-bs-theme="dark"] .mc-auth-main .form-control { background: #0c1226; color: var(--ry-ivory); }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .mc-hero-highlight,
+  .mc-brand-text b,
+  .mc-nav-link.is-active,
+  .mc-timeline-num,
+  .mc-section-head.is-center .mc-section-title::after { animation: none; }
+}
