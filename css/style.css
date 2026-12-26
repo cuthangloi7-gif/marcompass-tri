@@ -4,7 +4,7 @@
    theme của Bootstrap 6 để đồng bộ với thương hiệu MarCompass.
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap");
 
 :root {
   --mc-primary: #4f46e5;
@@ -5128,7 +5128,7 @@ h1, h2, h3,
 
 /* ==========================================================================
    NB5 – "MarCompass Royale": giao dien hoang gia Marketing.
-   Xanh dem + vang gold, serif Playfair, vien trang ma vang, hieu ung lop:
+   Xanh dem + vang gold, serif Lora, vien trang ma vang, hieu ung lop:
    khung vang -> bui vang -> glow -> shimmer -> parallax orb.
    ========================================================================== */
 
@@ -5144,8 +5144,8 @@ h1, h2, h3,
   --ry-burgundy: #5f1e33;
   --ry-ink: #10142a;
   --ry-gold-grad: linear-gradient(120deg, #9a7b23 0%, #d4af37 28%, #f6dd91 50%, #d4af37 72%, #9a7b23 100%);
-  --ry-font-serif: "Playfair Display", "Be Vietnam Pro", Georgia, serif;
-  --ry-font-quote: "Cormorant Garamond", "Be Vietnam Pro", Georgia, serif;
+  --ry-font-serif: "Lora", "Be Vietnam Pro", "Times New Roman", serif;
+  --ry-font-quote: "Lora", "Be Vietnam Pro", "Times New Roman", serif;
   /* Ghi de bang mau bo kem cua NB4 */
   --mc-bg: var(--ry-ivory);
   --mc-surface: #fbf7ec;
