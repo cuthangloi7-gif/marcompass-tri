@@ -5671,7 +5671,6 @@ h1, h2, h3 { color: var(--ry-navy); }
 
 /* Logo thuong hien tren moi trang: lat nhe */
 .mc-brand {
-  display: inline-block;
   animation: ry-jitter-brand 6.4s steps(1, end) 0.9s infinite;
   will-change: transform;
 }
