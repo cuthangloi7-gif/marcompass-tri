@@ -81,6 +81,7 @@ export const EMOTION_OPTIONS = Object.keys(EMOTIONS);
 
 export const CAMPAIGN_STATUS = {
   draft: { label: "Bản nháp", theme: "secondary" },
+  planning: { label: "Đang lên kế hoạch", theme: "warning" },
   running: { label: "Đang chạy", theme: "success" },
   completed: { label: "Hoàn thành", theme: "primary" },
   archived: { label: "Lưu trữ", theme: "secondary" }

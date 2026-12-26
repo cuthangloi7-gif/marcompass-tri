@@ -356,6 +356,54 @@ export const SEED = {
       summary:
         "Sổ tay học tập bìa cứng kèm sticker và lịch học tuần dành cho sinh viên — chiến dịch đang được xây dựng theo từng nhánh 4P.",
       createdAt: "2026-12-16T08:00:00.000Z"
+    },
+    {
+      id: 8,
+      name: "Thức ăn hạt Mr. Mèo",
+      brand: "Mr. Mèo",
+      industry: "Chăm sóc thú cưng",
+      icon: "🐱",
+      color: "rose",
+      segmentId: 3,
+      budget: 90000000,
+      status: "running",
+      isPublic: true,
+      createdBy: 4,
+      summary:
+        "Thức ăn hạt cao cấp cho mèo nuôi chung cư: công thức nhiều đạm, ít ngũ cốc, giao định kỳ hàng tháng kèm hộp vận chuyển tái chế — nhắm người trẻ nuôi thú cưng.",
+      createdAt: "2026-12-10T08:00:00.000Z"
+    },
+    {
+      id: 9,
+      name: "Cơm healthy GreenBox",
+      brand: "GreenBox",
+      industry: "F&B",
+      icon: "🥗",
+      color: "emerald",
+      segmentId: 3,
+      budget: 120000000,
+      status: "running",
+      isPublic: true,
+      createdBy: 4,
+      summary:
+        "Suất ăn healthy giao văn phòng: thực đơn 4 tuần xoay vòng, calo công khai từng món, đặt theo gói tuần — giải bài 'ăn gì buổi trưa' của dân công sở.",
+      createdAt: "2026-12-12T08:00:00.000Z"
+    },
+    {
+      id: 10,
+      name: "Ví điện tử PayGo",
+      brand: "PayGo",
+      industry: "Tài chính số",
+      icon: "💳",
+      color: "sky",
+      segmentId: 2,
+      budget: 300000000,
+      status: "planning",
+      isPublic: true,
+      createdBy: 4,
+      summary:
+        "Ví điện tử cho Gen Z: hoàn tiền tự động khi nạp game, chia tiền nhóm bạn, giao diện meme hóa — kế hoạch tung thị trường qua đại sứ sinh viên.",
+      createdAt: "2026-12-18T08:00:00.000Z"
     }
   ],
 
@@ -438,8 +486,46 @@ export const SEED = {
       product:
         "Sổ tay học tập bìa cứng 200 trang giấy kraft, kèm sticker đánh dấu và lịch học tuần.",
       price: "79.000đ/cuốn; combo 2 cuốn 140.000đ.",
-      place: "",
-      promotion: ""
+      place:
+        "Bán tại quầy văn phòng phẩm ký túc xá, fanpage nhận đơn theo lớp và gian hàng Shopee dịp đầu học kỳ.",
+      promotion:
+        "Chiến dịch “Đi kèm deadline”: ảnh check-in góc học tập nhận ưu đãi, tặng bookmark khi review, combo đầu năm học cho tân sinh viên."
+    },
+    {
+      id: 8,
+      campaignId: 8,
+      product:
+        "Thức ăn hạt cho mèo công thức nhiều đạm (gà, cá hồi), ít ngũ cốc, bổ sung taurine và omega-3; đóng túi 2kg/5kg có khóa zip.",
+      price:
+        "245.000đ/túi 2kg; gói giao định kỳ hàng tháng giảm 15%, miễn phí ship từ 400.000đ.",
+      place:
+        "Website đăng ký gói định kỳ, Shopee/TikTok Shop, phòng khám thú y và cửa hàng pet shop nội khu chung cư.",
+      promotion:
+        "Chuỗi video “Bữa ăn của boss” trên TikTok, hộp dùng thử 500g giá 1k cho khách mới, tặngSetName bát ăn cho gói định kỳ 6 tháng."
+    },
+    {
+      id: 9,
+      campaignId: 9,
+      product:
+        "Suất ăn healthy cân đối đạm – bột đường chậm – rau, calo công khai 450–600 kcal mỗi món, thực đơn 4 tuần xoay vòng, hộp giấy tái chế.",
+      price:
+        "55.000đ–75.000đ/suất lẻ; gói tuần 5 bữa 265.000đ, gói tháng 990.000đ kèm tư vấn dinh dưỡng.",
+      place:
+        "Đặt qua website/ứng dụng, giao giờ trưa tại tòa nhà văn phòng quận Cầu Giấy và Thanh Xuân, điểm nhận tập trung tại công ty đối tác.",
+      promotion:
+        "Chiến dịch “Trưa nhẹ người”: dùng thử bữa đầu 9.000đ, mã giới thiệu giảm 30.000đ cho cả hai, KOL dân văn phòng review calo thực tế."
+    },
+    {
+      id: 10,
+      campaignId: 10,
+      product:
+        "Ví điện tử nạp – chuyển – thanh toán nhanh, hoàn tiền tự động khi nạp game, tính năng chia tiền nhóm và giao diện tùy biến theo meme.",
+      price:
+        "Miễn phí giao dịch cơ bản; phí rút nhanh 0,5%; gói PayGo+ 19.000đ/tháng tăng hoàn tiền lên 5%.",
+      place:
+        "Tải trên App Store/Google Play, liên kết quầy tạp hóa chuỗi sinh viên, điểm QR tại căng-tin và ký túc xá.",
+      promotion:
+        "Đại sứ sinh viên từng trường, mini-game “Săn ví phát lộc” đầu học kỳ, quà giới thiệu 50.000đ cho cả hai, tài trợ giải bóng đá sinh viên."
     }
   ],
 
@@ -480,7 +566,29 @@ export const SEED = {
     { id: 29, campaignId: 6, stage: "Dùng", touchpoint: "Túi gạo 5kg có mã QR truy xuất", emotion: "Hài lòng", marketingTask: "Gợi ý thực đơn cơm nhà qua email và Zalo OA.", order: 4 },
     { id: 30, campaignId: 6, stage: "Trung thành", touchpoint: "Chương trình khách hàng thân thiết Hương Việt", emotion: "Trung thành", marketingTask: "Mã giảm giá định kỳ, mời tham quan cánh đồng.", order: 5 },
 
-    { id: 31, campaignId: 7, stage: "Nhận biết", touchpoint: "Fanpage CLB học tập của trường", emotion: "Tò mò", marketingTask: "Bài giới thiệu sổ tay Nota mùa tựu trường.", order: 1 }
+    { id: 31, campaignId: 7, stage: "Nhận biết", touchpoint: "Fanpage CLB học tập của trường", emotion: "Tò mò", marketingTask: "Bài giới thiệu sổ tay Nota mùa tựu trường.", order: 1 },
+    { id: 32, campaignId: 7, stage: "Cân nhắc", touchpoint: "Gian hàng thử sổ tại thư viện trường", emotion: "Phân vân", marketingTask: "Cho viết thử giấy, phát voucher 10% tại chỗ.", order: 2 },
+    { id: 33, campaignId: 7, stage: "Mua", touchpoint: "Fanpage và Shopee dịp đầu học kỳ", emotion: "Hào hứng", marketingTask: "Combo đầu năm kèm sticker, freeship đơn từ 2 cuốn.", order: 3 },
+    { id: 34, campaignId: 7, stage: "Dùng", touchpoint: "Lịch học tuần và trang mục tiêu trong sổ", emotion: "Hài lòng", marketingTask: "Gợi ý ghi chép theo phương pháp pomodoro qua email.", order: 4 },
+    { id: 35, campaignId: 7, stage: "Trung thành", touchpoint: "Nhóm “Nghiện ghi chép Nota”", emotion: "Trung thành", marketingTask: "Ưu đãi đặt trước bộ sổ mới, bình chọn mẫu sticker cộng đồng.", order: 5 },
+
+    { id: 36, campaignId: 8, stage: "Nhận biết", touchpoint: "Video TikTok “Bữa ăn của boss”", emotion: "Tò mò", marketingTask: "Hợp tác pet-flipper review độ ngon của mèo thật.", order: 1 },
+    { id: 37, campaignId: 8, stage: "Cân nhắc", touchpoint: "Bài phân tích thành phần trên fanpage", emotion: "Phân vân", marketingTask: "Bảng so sánh đạm/ngũ cốc với thức ăn phổ thông, hỏi đáp bác sĩ thú y.", order: 2 },
+    { id: 38, campaignId: 8, stage: "Mua", touchpoint: "Website đăng ký gói định kỳ", emotion: "Hào hứng", marketingTask: "Hộp dùng thử 500g giá 1k, hủy gói bất kỳ lúc nào.", order: 3 },
+    { id: 39, campaignId: 8, stage: "Dùng", touchpoint: "Hộp giao kèm lịch ăn và phiếu cân nặng", emotion: "Hài lòng", marketingTask: "Nhắc lịch giao đúng ngày, gợi ý điều chỉnh khẩu phần.", order: 4 },
+    { id: 40, campaignId: 8, stage: "Trung thành", touchpoint: "Cộng đồng “Sen nuôi boss Mr. Mèo”", emotion: "Trung thành", marketingTask: "Tích điểm đổi bát ăn, ưu tiên vị hạt mới, hội offline hàng quý.", order: 5 },
+
+    { id: 41, campaignId: 9, stage: "Nhận biết", touchpoint: "Quảng cáo giờ trưa trên Facebook/Zalo dân văn phòng", emotion: "Tò mò", marketingTask: "Thông điệp “Trưa nhẹ người, chiều nhẹ đầu” kèm ảnh suất ăn thật.", order: 1 },
+    { id: 42, campaignId: 9, stage: "Cân nhắc", touchpoint: "Website hiển thị calo và thực đơn 4 tuần", emotion: "Phân vân", marketingTask: "Bảng dinh dưỡng minh bạch, review khách cũ theo tòa nhà.", order: 2 },
+    { id: 43, campaignId: 9, stage: "Mua", touchpoint: "Ứng dụng đặt gói tuần", emotion: "Hào hứng", marketingTask: "Bữa đầu 9.000đ, giao đúng giờ nghỉ trưa tại sảnh tòa nhà.", order: 3 },
+    { id: 44, campaignId: 9, stage: "Dùng", touchpoint: "Hộp giấy kèm thẻ calo và QR góp ý", emotion: "Hài lòng", marketingTask: "Gửi thực đơn tuần sau trước thứ Bảy, đổi món theo góp ý.", order: 4 },
+    { id: 45, campaignId: 9, stage: "Trung thành", touchpoint: "Gói tháng + câu lạc bộ “Ăn sạch 21 ngày”", emotion: "Trung thành", marketingTask: "Thưởng giới thiệu đồng nghiệp, thử menu theo mùa cho hội viên.", order: 5 },
+
+    { id: 46, campaignId: 10, stage: "Nhận biết", touchpoint: "Đại sứ sinh viên và meme trên TikTok", emotion: "Tò mò", marketingTask: "Chuỗi meme “Ví của Gen Z” kèm mã tải sớm.", order: 1 },
+    { id: 47, campaignId: 10, stage: "Cân nhắc", touchpoint: "Trang so sánh phí và hoàn tiền với ví khác", emotion: "Phân vân", marketingTask: "Bảng minh bạch phí, demo tính năng chia tiền nhóm 30 giây.", order: 2 },
+    { id: 48, campaignId: 10, stage: "Mua", touchpoint: "QR PayGo tại căng-tin và ký túc xá", emotion: "Hào hứng", marketingTask: "Nạp lần đầu hoàn 50%, quà giới thiệu 50.000đ cho cả hai.", order: 3 },
+    { id: 49, campaignId: 10, stage: "Dùng", touchpoint: "Thông báo hoàn tiền tức thì sau giao dịch", emotion: "Hài lòng", marketingTask: "Gửi “báo cáo chi tiêu tuần” vui, gợi ý hạn mức chi thông minh.", order: 4 },
+    { id: 50, campaignId: 10, stage: "Trung thành", touchpoint: "Hạng thành viên PayGo+ và giải bóng đá sinh viên", emotion: "Trung thành", marketingTask: "Tăng hoàn tiền theo hạng, vé VIP sự kiện cho người dùng thân thiết.", order: 5 }
   ],
 
   exercises: [

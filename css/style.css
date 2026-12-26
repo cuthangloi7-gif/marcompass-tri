@@ -6000,3 +6000,224 @@ h1, h2, h3 { color: var(--ry-navy); }
   border-color: rgba(212, 175, 55, 0.4);
   color: var(--ry-ivory);
 }
+/* ============================================================
+   NB8 — Tu dien + Thu vien mau & cong cu
+   ============================================================ */
+
+.mc-gloss-search {
+  margin-top: 14px;
+  max-width: 560px;
+}
+
+.mc-gloss-search .form-control {
+  background: #fffdf0;
+  border: 1.5px solid rgba(11, 17, 40, 0.25);
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-size: 0.98rem;
+}
+
+.mc-gloss-search .form-control:focus {
+  border-color: var(--ry-gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+}
+
+.mc-gloss-chips {
+  margin-bottom: 10px;
+}
+
+.mc-gloss-count {
+  color: #5a6072;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+.mc-gloss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.mc-gloss-card {
+  background: var(--nb-card, #fdf7dd);
+  border: 1.5px solid rgba(11, 17, 40, 0.18);
+  border-radius: 16px;
+  padding: 16px 18px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mc-gloss-card:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 6px 7px 0 rgba(212, 175, 55, 0.55);
+}
+
+.mc-gloss-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mc-gloss-term {
+  font-family: var(--ry-font-serif);
+  font-size: 1.12rem;
+  color: var(--ry-navy);
+  margin: 0;
+}
+
+.mc-gloss-en {
+  font-family: var(--nb-font-mono);
+  font-size: 0.7rem;
+  color: var(--ry-gold-lo);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mc-gloss-group {
+  display: inline-block;
+  margin: 6px 0 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ry-ivory);
+  background: var(--ry-navy-3);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.mc-gloss-def {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ry-navy);
+  margin: 0 0 8px;
+}
+
+.mc-gloss-ex {
+  font-size: 0.85rem;
+  color: #5a6072;
+  border-left: 3px solid var(--ry-gold);
+  padding-left: 10px;
+  margin: 0;
+}
+
+.mc-gloss-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 0;
+  color: #5a6072;
+}
+
+.mc-tpl-tabs {
+  margin-bottom: 16px;
+}
+
+.mc-tpl-card {
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.mc-tpl-label {
+  display: block;
+  font-weight: 700;
+  color: var(--ry-navy);
+  font-size: 0.92rem;
+  margin: 14px 0 4px;
+}
+
+.mc-tpl-area {
+  min-height: 74px;
+  font-size: 0.93rem;
+}
+
+.mc-tpl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.mc-bg-row {
+  border: 1px dashed rgba(11, 17, 40, 0.22);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-top: 10px;
+}
+
+.mc-bg-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ry-navy);
+}
+
+.mc-bg-amt {
+  color: var(--ry-gold-lo);
+  white-space: nowrap;
+}
+
+.mc-bg-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--ry-gold);
+  margin: 8px 0 2px;
+}
+
+.mc-bg-pct {
+  font-family: var(--nb-font-mono);
+  color: #5a6072;
+}
+
+.mc-bg-sum {
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+.mc-bg-sum.is-ok {
+  color: #14532d;
+}
+
+.mc-bg-sum.is-bad {
+  color: var(--ry-burgundy);
+}
+
+.mc-ck-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 4px;
+  font-size: 0.94rem;
+  color: var(--ry-navy);
+  cursor: pointer;
+}
+
+.mc-ck-item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ry-navy);
+  flex: 0 0 auto;
+}
+
+.mc-ck-item .is-done {
+  text-decoration: line-through;
+  color: #8a8fa3;
+}
+
+[data-bs-theme="dark"] .mc-gloss-card,
+[data-bs-theme="dark"] .mc-tpl-card {
+  background: var(--ry-navy-2);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+[data-bs-theme="dark"] .mc-gloss-term,
+[data-bs-theme="dark"] .mc-gloss-def,
+[data-bs-theme="dark"] .mc-tpl-label,
+[data-bs-theme="dark"] .mc-ck-item {
+  color: var(--ry-ivory);
+}
+
+[data-bs-theme="dark"] .mc-gloss-search .form-control {
+  background: rgba(255, 253, 240, 0.06);
+  border-color: rgba(212, 175, 55, 0.4);
+  color: var(--ry-ivory);
+}

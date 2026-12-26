@@ -76,7 +76,9 @@ export function debounce(fn, delay = 250) {
 const NAV_VISITOR = [
   { id: "home", label: "Trang chủ", href: pageUrl("index.html") },
   { id: "gallery", label: "Case study", href: pageUrl("visitor-campaign-gallery.html") },
-  { id: "preview", label: "Mô phỏng 4P", href: pageUrl("visitor-sim-preview.html") }
+  { id: "preview", label: "Mô phỏng 4P", href: pageUrl("visitor-sim-preview.html") },
+  { id: "glossary", label: "Từ điển", href: pageUrl("glossary.html") },
+  { id: "templates", label: "Mẫu & công cụ", href: pageUrl("templates.html") }
 ];
 
 const NAV_STUDENT = [
@@ -85,7 +87,9 @@ const NAV_STUDENT = [
   { id: "journey", label: "Journey", href: pageUrl("student-journey.html") },
   { id: "segment", label: "Phân khúc", href: pageUrl("student-segment.html") },
   { id: "exercise", label: "Bài tập", href: pageUrl("student-exercise.html") },
-  { id: "quiz", label: "Trắc nghiệm", href: pageUrl("student-quiz.html") }
+  { id: "quiz", label: "Trắc nghiệm", href: pageUrl("student-quiz.html") },
+  { id: "glossary", label: "Từ điển", href: pageUrl("glossary.html") },
+  { id: "templates", label: "Mẫu & công cụ", href: pageUrl("templates.html") }
 ];
 
 const NAV_TEACHER = [
@@ -211,6 +215,8 @@ function renderFooter() {
           <li><a href="${pageUrl("index.html")}">Trang chủ</a></li>
           <li><a href="${pageUrl("visitor-campaign-gallery.html")}">Case study</a></li>
           <li><a href="${pageUrl("visitor-sim-preview.html")}">Mô phỏng 4P</a></li>
+          <li><a href="${pageUrl("glossary.html")}">Từ điển Marketing</a></li>
+          <li><a href="${pageUrl("templates.html")}">Mẫu &amp; công cụ</a></li>
         </ul>
       </div>
       <div class="mc-footer-col">
