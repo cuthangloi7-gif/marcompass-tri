@@ -5077,3 +5077,50 @@ h1, h2, h3,
 @media (prefers-reduced-motion: reduce) {
   .mc-marquee-track { animation: none; }
 }
+
+
+/* ==========================================================================
+   NB4 – Nen mau bo kem (buttermilk) thay cho trang, la bang mau brutalist
+   dam nuoc hon: bo + xanh dien + hong neon.
+   ========================================================================== */
+
+:root {
+  --mc-bg: #f6ecca;
+  --mc-surface: #fdf7dd;
+  --mc-surface-soft: #faf1c4;
+  --mc-guide-bg: linear-gradient(160deg, #fdf7dd 0%, #fbeecb 100%);
+  --mc-map-bg: radial-gradient(circle at 18% 12%, #fdf7dd 0%, #f6ecca 46%, #fbe9f2 100%);
+  --nb-paper: #f8efc4;
+  --nb-card: #fdf7dd;
+}
+
+.mc-hero {
+  background:
+    linear-gradient(var(--nb-pink-line) 1px, transparent 1px) 0 0 / 100% 44px,
+    linear-gradient(90deg, var(--nb-pink-line) 1px, transparent 1px) 0 0 / 44px 100%,
+    var(--nb-paper);
+}
+
+.mc-feature-card,
+.mc-card,
+.mc-campaign-card,
+.mc-stat,
+.mc-timeline-item,
+.mc-demo-btn {
+  background: var(--nb-card);
+}
+
+.mc-hero-eyebrow,
+.mc-eyebrow,
+.mc-hero-points li,
+.mc-orbit-chip {
+  background: var(--nb-card);
+}
+
+.mc-btn-ghost { background: var(--nb-card); }
+.mc-nav-link:hover { background: var(--nb-card); }
+.mc-feature-icon { background: var(--nb-yellow); }
+
+.mc-auth-main .form-control { background: #fffdf0; }
+
+.mc-section-alt { background: #f1e4b4; }
