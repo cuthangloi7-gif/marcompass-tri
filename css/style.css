@@ -5591,3 +5591,109 @@ h1, h2, h3 { color: var(--ry-navy); }
   .mc-timeline-num,
   .mc-section-head.is-center .mc-section-title::after { animation: none; }
 }
+/* ============================================================
+   NB6 — LOp "GIAT GIAT": hieu ung glitch/jitter o dau trang
+   (navbar + hero), chong len nen Royale navy-vang.
+   ============================================================ */
+
+@keyframes ry-jitter-title {
+  0%, 84%, 100% { transform: translate(0, 0) skewX(0deg); }
+  85% { transform: translate(-3px, 1px) skewX(-1.2deg); }
+  86.5% { transform: translate(3px, -2px) skewX(1.4deg); }
+  88% { transform: translate(-2px, 2px) skewX(-0.8deg); }
+  89.5% { transform: translate(2px, -1px) skewX(1deg); }
+  91% { transform: translate(-4px, 0) skewX(-1.6deg); }
+  92.5% { transform: translate(3px, 1px) skewX(0.9deg); }
+  94% { transform: translate(-1px, -2px) skewX(-0.5deg); }
+  95.5% { transform: translate(2px, 1px) skewX(0.6deg); }
+  97% { transform: translate(0, -1px) skewX(0deg); }
+}
+
+@keyframes ry-glitch-shadow {
+  0%, 84%, 100% { text-shadow: none; }
+  85% { text-shadow: -3px 0 var(--ry-gold-hi), 3px 0 var(--ry-burgundy); }
+  87% { text-shadow: 3px 0 var(--ry-gold), -3px 0 #4fd1ff; }
+  89% { text-shadow: -2px 2px var(--ry-gold-hi), 2px -2px var(--ry-burgundy); }
+  91% { text-shadow: 4px 0 var(--ry-gold), -4px 0 #4fd1ff; }
+  93% { text-shadow: -2px -1px var(--ry-gold-hi), 2px 1px var(--ry-burgundy); }
+  95% { text-shadow: 1px 0 var(--ry-gold), -1px 0 #4fd1ff; }
+  97% { text-shadow: none; }
+}
+
+@keyframes ry-jitter-brand {
+  0%, 70%, 100% { transform: translate(0, 0) rotate(0deg); }
+  71% { transform: translate(-2px, 1px) rotate(-1.4deg); }
+  72.5% { transform: translate(2px, -1px) rotate(1.6deg); }
+  74% { transform: translate(-1px, -1px) rotate(-1deg); }
+  75.5% { transform: translate(1px, 1px) rotate(0.8deg); }
+  77% { transform: translate(-2px, 0) rotate(-1.2deg); }
+  78.5% { transform: translate(1px, -1px) rotate(0.6deg); }
+  80% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes ry-flicker {
+  0%, 84%, 87%, 90%, 100% { opacity: 1; }
+  85.5% { opacity: 0.35; }
+  88.5% { opacity: 0.55; }
+  91.5% { opacity: 0.4; }
+  93% { opacity: 1; }
+}
+
+@keyframes ry-marquee-jerk {
+  0%, 100% { transform: translateX(0); }
+  40% { transform: translateX(-6px); }
+  45% { transform: translateX(4px); }
+  50% { transform: translateX(-3px); }
+  55% { transform: translateX(2px); }
+  60% { transform: translateX(0); }
+}
+
+@keyframes ry-hero-art-shake {
+  0%, 90%, 100% { transform: translate(0, 0) rotate(0deg); }
+  91.5% { transform: translate(4px, -3px) rotate(0.8deg); }
+  93% { transform: translate(-4px, 2px) rotate(-1deg); }
+  94.5% { transform: translate(3px, 3px) rotate(0.6deg); }
+  96% { transform: translate(-2px, -2px) rotate(-0.4deg); }
+  97.5% { transform: translate(1px, 1px) rotate(0.2deg); }
+}
+
+/* Tieu de hero: giat + loe RGB tach doi mau */
+.mc-hero h1 {
+  animation: ry-jitter-title 5.2s steps(1, end) infinite,
+             ry-glitch-shadow 5.2s steps(1, end) infinite;
+  will-change: transform, text-shadow;
+}
+
+/* Chu "MarCompass" vang noi bat: nhay lop (flicker) cung nhip */
+.mc-hero-highlight {
+  animation: ry-flicker 5.2s steps(1, end) infinite;
+}
+
+/* Logo thuong hien tren moi trang: lat nhe */
+.mc-brand {
+  display: inline-block;
+  animation: ry-jitter-brand 6.4s steps(1, end) 0.9s infinite;
+  will-change: transform;
+}
+
+/* Dai marquee 4P: gianh nhip o ngoai vien (giu dong chay ben trong) */
+.mc-marquee {
+  animation: ry-marquee-jerk 5.2s steps(1, end) infinite;
+  will-change: transform;
+}
+
+/* Vong tron 4P ben hero: lag giat theo chu ky */
+.mc-hero-art {
+  animation: ry-hero-art-shake 5.2s steps(1, end) 0.4s infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-hero h1,
+  .mc-hero-highlight,
+  .mc-brand,
+  .mc-marquee-track,
+  .mc-hero-art {
+    animation: none !important;
+  }
+}
