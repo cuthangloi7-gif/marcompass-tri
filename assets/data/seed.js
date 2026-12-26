@@ -548,6 +548,97 @@ export const SEED = {
       status: "open",
       createdAt: "2026-12-20T08:00:00.000Z",
       questions: questionsFor("Hương Việt")
+    },
+    {
+      id: 6,
+      topicId: 3,
+      campaignId: 4,
+      title: "Phân tích 4P chiến dịch Ứng dụng FluentGo",
+      prompt:
+        "Phân tích 4 nhánh 4P của ứng dụng học tiếng Anh FluentGo. Hãy làm rõ mô hình freemium ảnh hưởng thế nào đến nhánh Giá và cách duy trì người dùng sau tải về.",
+      dueDate: "2027-01-12T17:00:00.000Z",
+      maxScore: 10,
+      status: "open",
+      createdAt: "2026-12-22T08:00:00.000Z",
+      questions: questionsFor("FluentGo")
+    },
+    {
+      id: 7,
+      topicId: 3,
+      campaignId: 7,
+      title: "Phân tích 4P chiến dịch Sổ tay học tập Nota",
+      prompt:
+        "Phân tích 4P của sổ tay học tập Nota và đề xuất một quyết định 4P điều chỉnh nếu Nota muốn mở rộng sang khách hàng nhân viên văn phòng.",
+      dueDate: "2027-01-15T17:00:00.000Z",
+      maxScore: 10,
+      status: "open",
+      createdAt: "2026-12-22T08:00:00.000Z",
+      questions: questionsFor("Nota")
+    },
+    {
+      id: 8,
+      topicId: 3,
+      campaignId: 1,
+      title: "So sánh phối thức 4P: Cà phê Ecom vs Trà sữa Nhà Lá",
+      prompt:
+        "Lập bảng so sánh từng nhánh 4P của hai chiến dịch Cà phê sạch Ecom và Trà sữa Nhà Lá. Chỉ ra vì sao hai thương hiệu cùng nhắm giới trẻ lại chọn phối thức rất khác nhau.",
+      dueDate: "2027-01-18T17:00:00.000Z",
+      maxScore: 10,
+      status: "open",
+      createdAt: "2026-12-22T08:00:00.000Z",
+      questions: questionsFor("Ecom Coffee")
+    },
+    {
+      id: 9,
+      topicId: 2,
+      campaignId: 3,
+      title: "Đề xuất phân khúc và định vị cho Giày chạy VeloRun",
+      prompt:
+        "Dựa trên bản đồ phân khúc của MarCompass, đề xuất phân khúc phụ (niche) tiềm năng nhất cho VeloRun và viết statement định vị cho phân khúc đó kèm lý do chọn.",
+      dueDate: "2027-01-22T17:00:00.000Z",
+      maxScore: 10,
+      status: "open",
+      createdAt: "2026-12-22T08:00:00.000Z",
+      questions: questionsFor("VeloRun")
+    },
+    {
+      id: 10,
+      topicId: 4,
+      campaignId: 5,
+      title: "Bản đồ hành trình khách hàng cho Mỹ phẩm Mộc An",
+      prompt:
+        "Vẽ lại (mô tả bằng lời) hành trình 5 giai đoạn Nhận biết → Trung thành của khách hàng mục tiêu Mộc An. Mỗi giai đoạn nêu 1 điểm chạm, 1 cảm xúc chính và 1 nhiệm vụ marketing.",
+      dueDate: "2027-01-26T17:00:00.000Z",
+      maxScore: 10,
+      status: "open",
+      createdAt: "2026-12-22T08:00:00.000Z",
+      questions: questionsFor("Mộc An")
+    },
+    {
+      id: 11,
+      topicId: 5,
+      campaignId: 6,
+      title: "Lập kế hoạch truyền thông tích hợp (IMC) cho Gạo Hương Việt",
+      prompt:
+        "Đề xuất một chiến dịch IMC 4 tuần cho Gạo thơm Hương Việt với ngân sách giả định 50 triệu đồng: thông điệp chủ đạo, 3 kênh chính, hoạt động từng tuần và cách đo lường.",
+      dueDate: "2027-01-30T17:00:00.000Z",
+      maxScore: 10,
+      status: "open",
+      createdAt: "2026-12-22T08:00:00.000Z",
+      questions: questionsFor("Hương Việt")
+    },
+    {
+      id: 12,
+      topicId: 1,
+      campaignId: 2,
+      title: "Vì sao khách chọn Trà sữa Nhà Lá? Phân tích nhu cầu – giá trị",
+      prompt:
+        "Với kiến thức chương 1 (nhu cầu, giá trị, trao đổi), phân tích vì sao sinh viên chọn Nhà Lá thay vì nước giải khát đóng chai. Nêu 3 lợi ích cốt lõi và 1 rủi ro cảm nhận cần hóa giải.",
+      dueDate: "2027-02-03T17:00:00.000Z",
+      maxScore: 10,
+      status: "open",
+      createdAt: "2026-12-22T08:00:00.000Z",
+      questions: questionsFor("Nhà Lá Tea")
     }
   ],
 

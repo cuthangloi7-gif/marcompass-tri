@@ -84,7 +84,8 @@ const NAV_STUDENT = [
   { id: "sim", label: "Studio 4P", href: pageUrl("student-campaign-sim.html") },
   { id: "journey", label: "Journey", href: pageUrl("student-journey.html") },
   { id: "segment", label: "Phân khúc", href: pageUrl("student-segment.html") },
-  { id: "exercise", label: "Bài tập", href: pageUrl("student-exercise.html") }
+  { id: "exercise", label: "Bài tập", href: pageUrl("student-exercise.html") },
+  { id: "quiz", label: "Trắc nghiệm", href: pageUrl("student-quiz.html") }
 ];
 
 const NAV_TEACHER = [
@@ -228,6 +229,7 @@ function renderFooter() {
           <li><a href="${pageUrl("student-dashboard.html")}">Dashboard sinh viên</a></li>
           <li><a href="${pageUrl("student-campaign-sim.html")}">Studio 4P</a></li>
           <li><a href="${pageUrl("student-exercise.html")}">Bài tập thực hành</a></li>
+          <li><a href="${pageUrl("student-quiz.html")}">Quiz trắc nghiệm 4P</a></li>
         </ul>
       </div>
     </div>

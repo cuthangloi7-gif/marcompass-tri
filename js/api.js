@@ -2,7 +2,7 @@ import { SEED } from "../assets/data/seed.js";
 
 const DB_KEY = "marcompass_db_v1";
 const SESSION_KEY = "marcompass_session_v1";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const COLLECTIONS = [
   "users",
   "courses",

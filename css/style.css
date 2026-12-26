@@ -5697,3 +5697,306 @@ h1, h2, h3 { color: var(--ry-navy); }
     animation: none !important;
   }
 }
+/* ============================================================
+   NB7 — Quiz trac nghiem: chip, cau hoi, dap an, vong diem
+   ============================================================ */
+
+.mc-quiz-setup,
+.mc-quiz-run,
+.mc-quiz-result {
+  padding: clamp(20px, 3vw, 34px);
+}
+
+.mc-quiz-title {
+  font-family: var(--ry-font-serif);
+  color: var(--ry-navy);
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  margin-bottom: 6px;
+}
+
+.mc-quiz-sub {
+  color: var(--mc-text-soft, #5a6072);
+  margin-bottom: 18px;
+}
+
+.mc-quiz-h3 {
+  font-family: var(--nb-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ry-gold-lo);
+  margin: 18px 0 10px;
+}
+
+.mc-quiz-chiprow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.mc-quiz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1.5px solid rgba(11, 17, 40, 0.25);
+  background: #fffdf0;
+  color: var(--ry-navy);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.mc-quiz-chip small {
+  color: var(--ry-gold-lo);
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.mc-quiz-chip:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ry-gold);
+}
+
+.mc-quiz-chip.is-active {
+  background: var(--ry-navy);
+  color: var(--ry-ivory);
+  border-color: var(--ry-navy);
+  box-shadow: 3px 3px 0 var(--ry-gold);
+}
+
+.mc-quiz-chip.is-active small {
+  color: var(--ry-gold-hi);
+}
+
+.mc-quiz-best {
+  margin: 14px 0;
+  font-weight: 600;
+  color: var(--ry-gold-lo);
+}
+
+.mc-quiz-start {
+  margin-top: 8px;
+  font-size: 1.02rem;
+}
+
+.mc-quiz-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.mc-quiz-cat {
+  font-family: var(--nb-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--ry-navy);
+  color: var(--ry-gold-hi);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.mc-quiz-count,
+.mc-quiz-score {
+  font-weight: 700;
+  color: var(--ry-navy);
+  margin-left: auto;
+}
+
+.mc-quiz-score {
+  margin-left: 0;
+  color: var(--ry-gold-lo);
+}
+
+.mc-quiz-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(11, 17, 40, 0.1);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.mc-quiz-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ry-gold-grad);
+  transition: width 0.35s ease;
+}
+
+.mc-quiz-question {
+  font-family: var(--ry-font-serif);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  color: var(--ry-navy);
+  margin-bottom: 16px;
+}
+
+.mc-quiz-options {
+  display: grid;
+  gap: 10px;
+}
+
+.mc-quiz-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  border: 1.5px solid rgba(11, 17, 40, 0.2);
+  background: #fffdf0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.97rem;
+  color: var(--ry-navy);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.mc-quiz-opt:hover:not(:disabled) {
+  transform: translateX(4px);
+  border-color: var(--ry-gold);
+  box-shadow: -4px 0 0 var(--ry-gold);
+}
+
+.mc-quiz-opt:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.mc-quiz-opt.is-correct {
+  border-color: #1c7a4d;
+  background: #eaf7ef;
+  opacity: 1;
+  box-shadow: -4px 0 0 #1c7a4d;
+}
+
+.mc-quiz-opt.is-wrong {
+  border-color: var(--ry-burgundy);
+  background: #fbeef1;
+  opacity: 1;
+  box-shadow: -4px 0 0 var(--ry-burgundy);
+}
+
+.mc-quiz-opt-key {
+  flex: 0 0 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ry-navy);
+  color: var(--ry-gold-hi);
+  font-family: var(--nb-font-mono);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.mc-quiz-exp {
+  margin-top: 14px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.mc-quiz-exp.is-ok {
+  background: #eaf7ef;
+  border: 1px solid rgba(28, 122, 77, 0.35);
+  color: #14532d;
+}
+
+.mc-quiz-exp.is-bad {
+  background: #fbeef1;
+  border: 1px solid rgba(95, 30, 51, 0.35);
+  color: #5f1e33;
+}
+
+.mc-quiz-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.mc-quiz-foot-center {
+  justify-content: center;
+}
+
+.mc-quiz-ring {
+  width: 148px;
+  height: 148px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(closest-side, #fffdf0 79%, transparent 80% 100%),
+    conic-gradient(var(--ry-gold) calc(var(--pct) * 1%), rgba(11, 17, 40, 0.12) 0);
+}
+
+.mc-quiz-ring-num {
+  font-family: var(--ry-font-serif);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--ry-navy);
+}
+
+.mc-quiz-result {
+  text-align: center;
+}
+
+.mc-quiz-review {
+  text-align: left;
+  margin: 14px 0;
+  border: 1.5px solid rgba(11, 17, 40, 0.18);
+  border-radius: 14px;
+  padding: 12px 16px;
+  background: #fffdf0;
+}
+
+.mc-quiz-review summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ry-navy);
+}
+
+.mc-quiz-review-item {
+  border-top: 1px dashed rgba(11, 17, 40, 0.2);
+  padding: 10px 0;
+  font-size: 0.92rem;
+}
+
+.mc-quiz-review-item p {
+  margin: 4px 0 0;
+  color: #5a6072;
+}
+
+.mc-quiz-review-item .is-ok {
+  color: #14532d;
+}
+
+[data-bs-theme="dark"] .mc-quiz-setup,
+[data-bs-theme="dark"] .mc-quiz-run,
+[data-bs-theme="dark"] .mc-quiz-result {
+  background: var(--ry-navy-2);
+}
+
+[data-bs-theme="dark"] .mc-quiz-title,
+[data-bs-theme="dark"] .mc-quiz-question,
+[data-bs-theme="dark"] .mc-quiz-count,
+[data-bs-theme="dark"] .mc-quiz-review summary {
+  color: var(--ry-ivory);
+}
+
+[data-bs-theme="dark"] .mc-quiz-chip,
+[data-bs-theme="dark"] .mc-quiz-opt,
+[data-bs-theme="dark"] .mc-quiz-review {
+  background: rgba(255, 253, 240, 0.06);
+  border-color: rgba(212, 175, 55, 0.4);
+  color: var(--ry-ivory);
+}
