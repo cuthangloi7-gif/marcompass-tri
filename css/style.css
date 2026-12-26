@@ -4902,3 +4902,124 @@ h1, h2, h3,
   .mc-feature-card,
   .mc-demo-btn { transition: none; }
 }
+
+
+/* ==========================================================================
+   NB2 – Hieu ung lap lanh: sao bay quanh hero, anh sang quat khoi tieu de,
+   rung rung nhe o dai CTA.
+   ========================================================================== */
+
+.mc-hero { position: relative; }
+
+.mc-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.mc-sparkles i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--nb-blue);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  opacity: 0;
+  animation: nb-twinkle 3.4s ease-in-out infinite;
+}
+
+.mc-sparkles i:nth-child(1) { top: 14%; left: 6%;  width: 18px; height: 18px; background: var(--nb-pink);  animation-delay: 0.2s; }
+.mc-sparkles i:nth-child(2) { top: 10%; left: 38%; width: 10px; height: 10px; animation-delay: 1.1s; }
+.mc-sparkles i:nth-child(3) { top: 30%; left: 55%; width: 16px; height: 16px; background: var(--nb-yellow); animation-delay: 0.6s; }
+.mc-sparkles i:nth-child(4) { top: 68%; left: 12%; width: 12px; height: 12px; animation-delay: 1.8s; }
+.mc-sparkles i:nth-child(5) { top: 80%; left: 46%; width: 20px; height: 20px; background: var(--nb-pink);  animation-delay: 2.4s; }
+.mc-sparkles i:nth-child(6) { top: 22%; right: 8%; width: 14px; height: 14px; background: var(--nb-yellow); animation-delay: 1.4s; }
+.mc-sparkles i:nth-child(7) { top: 58%; right: 14%; width: 10px; height: 10px; animation-delay: 2.9s; }
+.mc-sparkles i:nth-child(8) { bottom: 10%; right: 30%; width: 16px; height: 16px; background: var(--nb-lav); animation-delay: 0.9s; }
+
+@keyframes nb-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  45%, 55% { opacity: 0.95; transform: scale(1.15) rotate(45deg); }
+  70% { opacity: 0.35; transform: scale(0.8) rotate(70deg); }
+}
+
+.mc-hero-inner { position: relative; z-index: 2; }
+
+/* Anh sang quat qua khoi chu xanh */
+.mc-hero-highlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.mc-hero-highlight::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.14) 44%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.14) 56%,
+    transparent 62%);
+  transform: translateX(-130%);
+  animation: nb-shine 4.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes nb-shine {
+  0%, 55% { transform: translateX(-130%); }
+  85%, 100% { transform: translateX(130%); }
+}
+
+/* Sao nho nhap nhoay ben dai CTA */
+.mc-cta-band { position: relative; overflow: hidden; }
+
+.mc-cta-band::after {
+  content: "✦   ✧        ✦             ✧      ✦";
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  font-family: var(--nb-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.6em;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  animation: nb-sparkle-row 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes nb-sparkle-row {
+  0%, 100% { opacity: 0.25; transform: translateY(0); }
+  50% { opacity: 0.9; transform: translateY(-2px); }
+}
+
+/* Sao cam ung khi di chuot qua nut chinh */
+.mc-btn-primary { position: relative; overflow: hidden; }
+
+.mc-btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(115deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 58%);
+  transform: translateX(-140%);
+  pointer-events: none;
+}
+
+.mc-btn-primary:hover::before {
+  animation: nb-shine 1.4s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-sparkles i,
+  .mc-hero-highlight::after,
+  .mc-cta-band::after,
+  .mc-btn-primary::before {
+    animation: none;
+  }
+  .mc-hero-highlight::after { display: none; }
+}
