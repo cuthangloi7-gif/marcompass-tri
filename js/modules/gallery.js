@@ -1,8 +1,8 @@
 import { list } from "../api.js";
-import { initLayout, escapeHtml, pageUrl, debounce, icon, qsa } from "../main.js";
+import { initLayout, escapeHtml, pageUrl, debounce, icon, qsa, loginGateMarkup } from "../main.js";
 import { CAMPAIGN_STATUS, P_GUIDES, P_KEYS } from "../constants.js";
 
-initLayout({ active: "gallery" });
+const user = initLayout({ active: "gallery" });
 
 const ALL = "Tất cả";
 const grid = document.getElementById("galleryGrid");
@@ -82,10 +82,14 @@ function cardMarkup(c) {
           <h3 class="mc-flip-back-title">${escapeHtml(c.icon || "🧭")} ${name}<small>${escapeHtml(c.brand)} · ${escapeHtml(c.industry)}</small></h3>
           <button type="button" class="mc-btn mc-btn-sm mc-btn-outline" data-flip aria-pressed="true" aria-label="Lật lại mặt trước của thẻ ${name}">↩ Lật lại</button>
         </div>
-        <ul class="mc-p-list">${pItems}</ul>
+        ${
+          user
+            ? `<ul class="mc-p-list">${pItems}</ul>
         <div class="mc-flip-back-foot">
           <a class="mc-link-more" href="${pageUrl("visitor-sim-preview.html")}?campaign=${c.id}">Xem mô phỏng đầy đủ ${icon("arrow-right", 14)}</a>
-        </div>
+        </div>`
+            : loginGateMarkup(`visitor-campaign-gallery.html?campaign=${c.id}`)
+        }
       </div>
     </div>
   </article>`;

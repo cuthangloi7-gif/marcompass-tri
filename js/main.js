@@ -61,6 +61,19 @@ export function qs(selector, root = document) {
   return root.querySelector(selector);
 }
 
+export function loginGateMarkup(redirectPage) {
+  const href = `${pageUrl("login.html")}?redirect=${encodeURIComponent(redirectPage)}`;
+  return `<div class="mc-login-gate" role="status">
+    <span class="mc-login-gate-icon" aria-hidden="true">🔒</span>
+    <h3 class="mc-login-gate-title">Bạn phải đăng nhập mới có thể trải nghiệm</h3>
+    <p class="mc-login-gate-desc">Chiến lược 4P và hành trình khách hàng chỉ mở cho thành viên. Đăng nhập để xem toàn bộ nội dung.</p>
+    <div class="mc-login-gate-actions">
+      <a class="mc-btn mc-btn-primary" href="${href}">Đăng nhập ngay</a>
+      <a class="mc-btn mc-btn-outline" href="${pageUrl("register.html")}">Đăng ký miễn phí</a>
+    </div>
+  </div>`;
+}
+
 export function qsa(selector, root = document) {
   return Array.from(root.querySelectorAll(selector));
 }

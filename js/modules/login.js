@@ -5,6 +5,8 @@ import { SHOW_ADMIN_DEMO } from "../constants.js";
 const currentUser = initLayout({ active: "" });
 
 const REDIRECT_PAGES = [
+  "visitor-campaign-gallery.html",
+  "visitor-sim-preview.html",
   "student-dashboard.html",
   "student-campaign-sim.html",
   "student-journey.html",

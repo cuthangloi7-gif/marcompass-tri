@@ -1,5 +1,5 @@
 import { list } from "../api.js";
-import { initLayout, escapeHtml, pageUrl, icon } from "../main.js";
+import { initLayout, escapeHtml, pageUrl, icon, loginGateMarkup } from "../main.js";
 import { P_GUIDES, P_KEYS, STAGES, CAMPAIGN_STATUS, emotionEmoji } from "../constants.js";
 
 const user = initLayout({ active: "preview" });
@@ -100,7 +100,9 @@ function renderContent() {
       </div>
     </div>
 
-    <div class="mc-section-head mc-mt-4 mc-mb-3">
+    ${
+      user
+        ? `<div class="mc-section-head mc-mt-4 mc-mb-3">
       <span class="mc-eyebrow">Chiến lược 4P</span>
       <h2 class="mc-section-title">Bốn nhánh chiến lược của ${escapeHtml(c.name)}</h2>
       <p class="mc-section-desc">Mỗi nhánh nêu rõ vai trò trong Marketing mix và cách thương hiệu triển khai trên thực tế.</p>
@@ -112,7 +114,9 @@ function renderContent() {
       <h2 class="mc-section-title">Hành trình khách hàng qua 5 giai đoạn</h2>
       <p class="mc-section-desc">Từ lúc khách hàng lần đầu biết đến thương hiệu cho tới khi trở thành khách hàng trung thành.</p>
     </div>
-    <div class="mc-mini-journey">${renderJourney(c)}</div>
+    <div class="mc-mini-journey">${renderJourney(c)}</div>`
+        : `<div class="mc-mt-4">${loginGateMarkup(`visitor-sim-preview.html?campaign=${c.id}`)}</div>`
+    }
 
     <div class="mc-cta-band mc-mt-5">
       <div>
