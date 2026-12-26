@@ -5023,3 +5023,57 @@ h1, h2, h3,
   }
   .mc-hero-highlight::after { display: none; }
 }
+
+
+/* ==========================================================================
+   NB3 – Marquee chay ngang o dau trang (duoi thanh dieu huong).
+   ========================================================================== */
+
+.mc-marquee {
+  overflow: hidden;
+  background: var(--nb-blue);
+  border-top: 2px solid var(--nb-ink);
+  user-select: none;
+}
+
+.mc-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  padding: 0.4rem 0;
+  animation: nb-marquee 26s linear infinite;
+}
+
+.mc-marquee:hover .mc-marquee-track {
+  animation-play-state: paused;
+}
+
+.mc-marquee-track span {
+  font-family: var(--nb-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  white-space: nowrap;
+  padding: 0 0.9rem;
+}
+
+.mc-marquee-track span:nth-child(even) {
+  color: var(--nb-yellow);
+  padding: 0 0.2rem;
+}
+
+@keyframes nb-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+[data-bs-theme="dark"] .mc-marquee {
+  background: #10163d;
+  border-top-color: #3a3a4a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-marquee-track { animation: none; }
+}

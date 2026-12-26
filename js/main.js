@@ -188,6 +188,12 @@ function renderHeader(user, active, isStudentPage) {
         <div class="mc-nav-actions">${actions}</div>
       </div>
     </div>
+    <div class="mc-marquee" aria-hidden="true">
+      <div class="mc-marquee-track">
+        <span>📦 PRODUCT</span><span>✦</span><span>💰 PRICE</span><span>✦</span><span>🚚 PLACE</span><span>✦</span><span>📣 PROMOTION</span><span>✦</span><span>🗺️ CUSTOMER JOURNEY</span><span>✦</span><span>🫧 PHÂN KHÚC</span><span>✦</span><span>🧭 CASE STUDY 4P</span><span>✦</span>
+        <span>📦 PRODUCT</span><span>✦</span><span>💰 PRICE</span><span>✦</span><span>🚚 PLACE</span><span>✦</span><span>📣 PROMOTION</span><span>✦</span><span>🗺️ CUSTOMER JOURNEY</span><span>✦</span><span>🫧 PHÂN KHÚC</span><span>✦</span><span>🧭 CASE STUDY 4P</span><span>✦</span>
+      </div>
+    </div>
   </header>`;
 }
 
